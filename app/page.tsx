@@ -1,103 +1,278 @@
-import Image from "next/image";
+"use client";
+
+import { useState, useEffect } from "react";
+import PageHeader from "@/components/page-header";
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { ChevronDown } from "lucide-react";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+
+// Define the type for plant data
+interface Plant {
+  id: number;
+  common_name: string;
+  scientific_name: string[];
+  other_name: string[];
+  family: string | null;
+  hybrid: string | null;
+  authority: string | null;
+  subspecies: string | null;
+  cultivar: string | null;
+  variety: string | null;
+  species_epithet: string;
+  genus: string;
+  default_image: {
+    license: number;
+    license_name: string;
+    license_url: string;
+    original_url: string;
+    regular_url: string;
+    medium_url: string;
+    small_url: string;
+    thumbnail: string;
+  } | null;
+}
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const [plants, setPlants] = useState<Plant[]>([]);
+  const [loading, setLoading] = useState(true);
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+  useEffect(() => {
+    const loadPlants = async () => {
+      try {
+        const response = await fetch("/sample.json");
+        const data = await response.json();
+        setPlants(data.data);
+        setLoading(false);
+      } catch (error) {
+        console.error("Error loading plants:", error);
+        setLoading(false);
+      }
+    };
+
+    loadPlants();
+  }, []);
+
+  return (
+    <div>
+      <PageHeader
+        title="Shop"
+        description="Find the perfect plant for your space"
+      />
+      <div className="container mx-auto px-8 pt-15 pb-25">
+        {/* Sort by and showing # of products */}
+        <div className="mb-4 flex w-full flex-col items-end gap-2">
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                variant="outline"
+                className="flex min-w-[150px] items-center justify-between rounded-none border border-black bg-transparent px-4 py-2 hover:bg-gray-50"
+              >
+                <div className="flex gap-2">
+                  <span className="text-muted-foreground">Sort by</span>
+                  <span className="font-bold">Popular</span>
+                </div>
+                <ChevronDown className="ml-2 h-4 w-4" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+              <DropdownMenuItem>Price: Low to High</DropdownMenuItem>
+              <DropdownMenuItem>Price: High to Low</DropdownMenuItem>
+              <DropdownMenuItem>Newest</DropdownMenuItem>
+              <DropdownMenuItem>Oldest</DropdownMenuItem>
+              <DropdownMenuItem>A to Z</DropdownMenuItem>
+              <DropdownMenuItem>Z to A</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+          <p className="text-sm">
+            {loading ? "Loading..." : `Showing ${plants.length} products`}
+          </p>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+
+        <div className="flex gap-24">
+          {/* Filters column */}
+          <div className="flex w-1/4 flex-col gap-4">
+            {/* Categories */}
+            <div className="w-full rounded-md border border-gray-200 p-4 shadow-md">
+              <Accordion type="single" collapsible>
+                <AccordionItem value="categories" className="border-none">
+                  <AccordionTrigger className="flex-row-reverse items-center justify-start gap-3 py-2 hover:no-underline">
+                    <div className="flex-1 text-left">
+                      <h3 className="text-xl font-light">All Categories</h3>
+                      <p className="text-muted-foreground text-sm font-light">
+                        Plants on Sale
+                      </p>
+                    </div>
+                  </AccordionTrigger>
+                  <AccordionContent>
+                    <div className="pl-4">
+                      <Accordion type="single" collapsible>
+                        <AccordionItem value="indoor" className="border-none">
+                          <AccordionTrigger className="flex-row-reverse items-center justify-start gap-3 py-2 hover:no-underline">
+                            <div className="flex-1 text-left">
+                              <h4 className="text-lg font-light">
+                                Indoor Plants
+                              </h4>
+                            </div>
+                          </AccordionTrigger>
+                          <AccordionContent>
+                            <div className="pt-2 pl-4">
+                              <p className="text-sm text-gray-600">
+                                Indoor plant options
+                              </p>
+                            </div>
+                          </AccordionContent>
+                        </AccordionItem>
+
+                        <AccordionItem value="outdoor" className="border-none">
+                          <AccordionTrigger className="flex-row-reverse items-center justify-start gap-3 py-2 hover:no-underline">
+                            <div className="flex-1 text-left">
+                              <h4 className="text-lg font-light">
+                                Outdoor Plants
+                              </h4>
+                            </div>
+                          </AccordionTrigger>
+                          <AccordionContent>
+                            <div className="pt-2 pl-4">
+                              <p className="text-sm text-gray-600">
+                                Outdoor plant options
+                              </p>
+                            </div>
+                          </AccordionContent>
+                        </AccordionItem>
+
+                        <AccordionItem value="sun" className="border-none">
+                          <AccordionTrigger className="flex-row-reverse items-center justify-start gap-3 py-2 hover:no-underline">
+                            <div className="flex-1 text-left">
+                              <h4 className="text-lg font-light">
+                                Sun Requirements
+                              </h4>
+                            </div>
+                          </AccordionTrigger>
+                          <AccordionContent>
+                            <div className="pt-2 pl-4">
+                              <p className="text-sm text-gray-600">
+                                Sun requirement options
+                              </p>
+                            </div>
+                          </AccordionContent>
+                        </AccordionItem>
+                      </Accordion>
+                    </div>
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
+            </div>
+
+            {/* Price */}
+            <div className="w-full rounded-md border border-gray-200 p-4 shadow-md">
+              <Accordion type="single" collapsible>
+                <AccordionItem value="price" className="border-none">
+                  <AccordionTrigger className="-mx-16 items-center justify-around py-2 hover:no-underline">
+                    <p className="text-xl font-light">Price</p>
+                  </AccordionTrigger>
+                  <AccordionContent>
+                    <div className="pt-2 pl-4">
+                      <p className="text-sm text-gray-600">
+                        Price range options
+                      </p>
+                    </div>
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
+            </div>
+
+            {/* Include */}
+            <div className="w-full rounded-md border border-gray-200 p-4 shadow-md">
+              <div className="py-2 pl-2">
+                <p className="text-xl font-light">Include</p>
+              </div>
+              <div className="pt-2 pl-4">
+                <RadioGroup
+                  defaultValue="planter"
+                  className="flex flex-col gap-3"
+                >
+                  <div className="flex items-center space-x-2">
+                    <RadioGroupItem value="planter" id="planter" />
+                    <label htmlFor="planter" className="text-sm">
+                      Planter
+                    </label>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <RadioGroupItem value="flowers" id="flowers" />
+                    <label htmlFor="flowers" className="text-sm">
+                      Flowers
+                    </label>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <RadioGroupItem value="care" id="care" />
+                    <label htmlFor="care" className="text-sm">
+                      Care
+                    </label>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <RadioGroupItem value="heat_pack" id="heat_pack" />
+                    <label htmlFor="heat_pack" className="text-sm">
+                      Heat Pack
+                    </label>
+                  </div>
+                </RadioGroup>
+              </div>
+            </div>
+          </div>
+
+          {/* Products column */}
+          <div className="grid w-3/4 grid-cols-3 gap-6">
+            {plants.slice(0, 9).map((plant) => (
+              <div
+                key={plant.id}
+                className="flex flex-col overflow-hidden rounded-lg bg-white p-4 drop-shadow-sm"
+              >
+                {/* Plant Image */}
+                <div className="h-42 w-full overflow-hidden rounded-md">
+                  {plant.default_image ? (
+                    <img
+                      src={plant.default_image.medium_url}
+                      alt={plant.common_name}
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center bg-gray-100">
+                      <p className="text-gray-400">No image</p>
+                    </div>
+                  )}
+                </div>
+
+                {/* Plant Info */}
+                <div className="mt-3 flex flex-1 flex-col">
+                  <h3 className="ps-2 text-xl font-bold text-gray-900">
+                    {plant.common_name}
+                  </h3>
+
+                  {/* Price - using a placeholder since it's not provided by the API */}
+                  <p className="mb-4 ps-2 text-xl">$ 350</p>
+
+                  {/* Buy Button */}
+                  <Button className="mt-auto h-16 w-full text-xl font-bold">
+                    Buy
+                  </Button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
