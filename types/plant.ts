@@ -135,3 +135,13 @@ export interface WateringGuideResponse {
   last_page: number;
   total: number;
 }
+
+export interface PlantListResponse {
+  data: ListPlant[];
+  to: number;
+  per_page: number;
+  current_page: number;
+  from: number;
+  last_page: number;
+  total: number;
+}

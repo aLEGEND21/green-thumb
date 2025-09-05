@@ -2,8 +2,8 @@
 
 import type {
   DetailPlant,
+  PlantListResponse,
   WateringGuideResponse,
-  ListPlant,
 } from "@/types/plant";
 
 // Server action to load plant details data
@@ -32,14 +32,17 @@ export async function getWateringGuide(
   return data;
 }
 
-// Server action to load recommended plants data
-export async function getRecommendedPlants(): Promise<ListPlant[]> {
+// Server action to load plants with pagination
+export async function getRecommendedPlants(
+  page: number = 1,
+  perPage: number = 30,
+): Promise<PlantListResponse> {
   const res = await fetch(
-    `https://perenual.com/api/species-list?key=${process.env.PERENUAL_API_KEY}`,
+    `https://perenual.com/api/v2/species-list?key=${process.env.PERENUAL_API_KEY}&page=${page}&per_page=${perPage}`,
   );
   console.log(
     `[getRecommendedPlants] Ratelimit remaining: ${res.headers.get("X-RateLimit-Remaining")}`,
   );
   const data = await res.json();
-  return data.data.slice(0, 4); // Return first 4 plants for recommendations
+  return data;
 }

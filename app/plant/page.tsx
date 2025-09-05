@@ -38,7 +38,8 @@ function PlantPageContent() {
     const fetchData = async () => {
       const plant = await getPlantDetails(id);
       const wateringGuide = await getWateringGuide(id);
-      const recommendedPlants = await getRecommendedPlants();
+      const recommendedResponse = await getRecommendedPlants(1, 4);
+      const recommendedPlants = recommendedResponse.data;
       setPlant(plant);
       setWateringGuide(wateringGuide);
       setRecommendedPlants(recommendedPlants);

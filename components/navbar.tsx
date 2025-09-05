@@ -5,6 +5,7 @@ import { poppins } from "@/lib/font";
 import { Search, ShoppingBag, Menu, X } from "lucide-react";
 import ShoppingCart from "./shopping-cart";
 import { useCart } from "@/lib/cart-context";
+import Link from "next/link";
 
 export default function Navbar() {
   const [isCartOpen, setIsCartOpen] = useState(false);
@@ -29,19 +30,28 @@ export default function Navbar() {
       {/* Navbar */}
       <div className="bg-background relative flex h-14 w-full items-center justify-between px-4 drop-shadow-sm md:px-30">
         {/* Logo */}
-        <div
-          className={`flex items-center justify-center gap-1 ${poppins.className} text-xl md:text-2xl`}
+        <Link
+          href="/"
+          className={`flex items-center justify-center gap-1 ${poppins.className} text-xl transition-opacity hover:opacity-80 md:text-2xl`}
         >
           <p className="text-primary font-bold">Green</p>
           <p className="font-bold">Thumb</p>
-        </div>
+        </Link>
 
         {/* Desktop Navigation Links - Hidden on mobile */}
         <div className="hidden grow items-center justify-center gap-20 md:flex">
-          <p>Home</p>
-          <p>Products</p>
-          <p>About us</p>
-          <p>Contact us</p>
+          <Link href="/" className="hover:text-primary transition-colors">
+            Home
+          </Link>
+          <Link href="/" className="hover:text-primary transition-colors">
+            Products
+          </Link>
+          <Link href="#" className="hover:text-primary transition-colors">
+            About us
+          </Link>
+          <Link href="#" className="hover:text-primary transition-colors">
+            Contact us
+          </Link>
         </div>
 
         {/* Right side - Search, Cart, and Mobile Menu Toggle */}
@@ -92,10 +102,30 @@ export default function Navbar() {
               </div>
 
               {/* Navigation Links */}
-              <p className="py-2 text-lg font-medium">Home</p>
-              <p className="py-2 text-lg font-medium">Products</p>
-              <p className="py-2 text-lg font-medium">About us</p>
-              <p className="py-2 text-lg font-medium">Contact us</p>
+              <Link
+                href="/"
+                className="hover:text-primary py-2 text-lg font-medium transition-colors"
+              >
+                Home
+              </Link>
+              <Link
+                href="/"
+                className="hover:text-primary py-2 text-lg font-medium transition-colors"
+              >
+                Products
+              </Link>
+              <Link
+                href="#"
+                className="hover:text-primary py-2 text-lg font-medium transition-colors"
+              >
+                About us
+              </Link>
+              <Link
+                href="#"
+                className="hover:text-primary py-2 text-lg font-medium transition-colors"
+              >
+                Contact us
+              </Link>
             </div>
           </div>
         )}
