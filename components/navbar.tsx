@@ -4,9 +4,12 @@ import { useState } from "react";
 import { poppins } from "@/lib/font";
 import { Search, ShoppingBag } from "lucide-react";
 import ShoppingCart from "./shopping-cart";
+import { useCart } from "@/lib/cart-context";
 
 export default function Navbar() {
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const { getTotalItems } = useCart();
+  const totalItems = getTotalItems();
   return (
     <div>
       {/* Top banner above navbar */}
@@ -45,7 +48,7 @@ export default function Navbar() {
             className="flex items-center gap-2 transition-opacity hover:opacity-70"
           >
             <ShoppingBag className="h-5 w-5" />
-            <span>8</span>
+            <span>{totalItems}</span>
           </button>
         </div>
       </div>

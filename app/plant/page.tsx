@@ -13,13 +13,16 @@ import type {
   WateringGuideResponse,
   ListPlant,
 } from "@/types/plant";
+import { useCart } from "@/lib/cart-context";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function PlantPage() {
   const searchParams = useSearchParams();
   const id = searchParams.get("id");
+  const { addToCart, isInCart } = useCart();
+
   const [plant, setPlant] = useState<DetailPlant | null>(null);
   const [wateringGuide, setWateringGuide] =
     useState<WateringGuideResponse | null>(null);
@@ -59,6 +62,38 @@ export default function PlantPage() {
     loadRecommendedPlants();
   }, []);
 
+  const handleAddToCart = () => {
+    if (!plant) return;
+
+    // Add multiple items based on quantity
+    for (let i = 0; i < quantity; i++) {
+      addToCart({
+        id: plant.id,
+        name: plant.common_name,
+        price: getSizePrice(selectedSize),
+        size: selectedSize,
+        image:
+          plant.default_image?.medium_url ||
+          plant.default_image?.small_url ||
+          "",
+      });
+    }
+  };
+
+  const getSizePrice = (size: "S" | "M" | "L") => {
+    const basePrice = 350;
+    switch (size) {
+      case "S":
+        return basePrice;
+      case "M":
+        return basePrice + 50;
+      case "L":
+        return basePrice + 100;
+      default:
+        return basePrice;
+    }
+  };
+
   return (
     <div>
       <PageHeader title="Plant" description={plant?.common_name ?? ""} />
@@ -96,7 +131,7 @@ export default function PlantPage() {
               <h1 className="text-4xl font-semibold tracking-tight">
                 {plant?.common_name || "Plant"}
               </h1>
-              <p className="pt-2 text-lg">$350</p>
+              <p className="pt-2 text-lg">${getSizePrice(selectedSize)}</p>
             </div>
 
             <p className="text-xl">{plant?.description}</p>
@@ -140,7 +175,13 @@ export default function PlantPage() {
 
             {/* Add to cart + Quantity */}
             <div className="-mt-3 flex items-end gap-4">
-              <Button className="h-12 px-32">ADD TO CART</Button>
+              <Button
+                className="h-12 px-32"
+                onClick={handleAddToCart}
+                disabled={!plant}
+              >
+                {isInCart(plant?.id || 0) ? "ADDED TO CART" : "ADD TO CART"}
+              </Button>
 
               <div className="flex flex-col">
                 <span className="text-muted-foreground mb-1 text-lg">
