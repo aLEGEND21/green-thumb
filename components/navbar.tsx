@@ -49,7 +49,10 @@ export default function Navbar() {
           <Link href="#" className="hover:text-primary transition-colors">
             About us
           </Link>
-          <Link href="#" className="hover:text-primary transition-colors">
+          <Link
+            href="/contact"
+            className="hover:text-primary transition-colors"
+          >
             Contact us
           </Link>
         </div>
@@ -121,7 +124,7 @@ export default function Navbar() {
                 About us
               </Link>
               <Link
-                href="#"
+                href="/contact"
                 className="hover:text-primary py-2 text-lg font-medium transition-colors"
               >
                 Contact us
