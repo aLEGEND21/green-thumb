@@ -83,7 +83,7 @@ export default function Home() {
     const buttons = [];
     const maxVisiblePages = 5;
     let startPage = Math.max(1, currentPage - Math.floor(maxVisiblePages / 2));
-    let endPage = Math.min(
+    const endPage = Math.min(
       pagination.last_page,
       startPage + maxVisiblePages - 1,
     );
