@@ -5,11 +5,13 @@ interface PageHeaderProps {
 
 export default function PageHeader({ title, description }: PageHeaderProps) {
   return (
-    <div className="w-full h-48 bg-secondary flex px-30">
-      <div className="flex items-center gap-6">
-        <h1 className="text-8xl font-light text-foreground">{title}</h1>
-        <div className="w-px h-16 bg-muted-foreground"></div>
-        <p className="text-xl max-w-md pt-8">{description}</p>
+    <div className="bg-secondary flex h-32 w-full px-4 py-6 md:h-48 md:px-30 md:py-0">
+      <div className="flex flex-col items-start gap-4 md:flex-row md:items-center md:gap-6">
+        <h1 className="text-foreground text-4xl font-light md:text-8xl">
+          {title}
+        </h1>
+        <div className="bg-muted-foreground hidden h-16 w-px md:block"></div>
+        <p className="md:pt-8 md:text-xl">{description}</p>
       </div>
     </div>
   );
