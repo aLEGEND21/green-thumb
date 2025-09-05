@@ -8,15 +8,16 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import type {
-  DetailPlant,
-  WateringGuideResponse,
-  ListPlant,
-} from "@/types/plant";
+import {
+  getPlantDetails,
+  getRecommendedPlants,
+  getWateringGuide,
+} from "@/lib/plant-actions";
+import { useSearchParams } from "next/navigation";
+import { DetailPlant, ListPlant, WateringGuideResponse } from "@/types/plant";
+import { useEffect, useState } from "react";
 import { useCart } from "@/lib/cart-context";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
 
 export default function PlantPage() {
   const searchParams = useSearchParams();
@@ -26,41 +27,27 @@ export default function PlantPage() {
   const [plant, setPlant] = useState<DetailPlant | null>(null);
   const [wateringGuide, setWateringGuide] =
     useState<WateringGuideResponse | null>(null);
+  const [recommendedPlants, setRecommendedPlants] = useState<ListPlant[]>([]);
   const [selectedSize, setSelectedSize] = useState<"S" | "M" | "L">("M");
   const [quantity, setQuantity] = useState<number>(1);
   const [selectedCareItem, setSelectedCareItem] = useState<string>("watering");
-  const [recommendedPlants, setRecommendedPlants] = useState<ListPlant[]>([]);
 
-  // TEMP: Load the plant data from species-details.json. This is a temporary solution to get the plant data.
+  if (!id) {
+    return <div>No plant ID provided</div>;
+  }
+
+  // Load all data server-side
   useEffect(() => {
-    const loadPlant = async () => {
-      const response = await fetch("/species-details.json");
-      const data = await response.json();
-      setPlant(data ?? null);
+    const fetchData = async () => {
+      const plant = await getPlantDetails(id);
+      const wateringGuide = await getWateringGuide(id);
+      const recommendedPlants = await getRecommendedPlants();
+      setPlant(plant);
+      setWateringGuide(wateringGuide);
+      setRecommendedPlants(recommendedPlants);
     };
-    loadPlant();
+    fetchData();
   }, [id]);
-
-  // Load watering guide data
-  useEffect(() => {
-    const loadWateringGuide = async () => {
-      const response = await fetch("/species-guide-watering.json");
-      const data = await response.json();
-      setWateringGuide(data ?? null);
-    };
-    loadWateringGuide();
-  }, []);
-
-  // Load recommended plants
-  useEffect(() => {
-    const loadRecommendedPlants = async () => {
-      const response = await fetch("/species-list.json");
-      const data = await response.json();
-      // Get first 4 plants for recommendations
-      setRecommendedPlants(data.data.slice(0, 4));
-    };
-    loadRecommendedPlants();
-  }, []);
 
   const handleAddToCart = () => {
     if (!plant) return;
@@ -97,6 +84,7 @@ export default function PlantPage() {
   return (
     <div>
       <PageHeader title="Plant" description={plant?.common_name ?? ""} />
+
       <div className="container mx-auto px-8 pt-4">
         <Link href="/" className="text-muted-foreground text-2xl">
           {"<"} Back to Search
