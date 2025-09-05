@@ -4,7 +4,7 @@ const Footer = () => {
   return (
     <footer className="w-full">
       {/* Top Section - Navigation and Social Media */}
-      <div className="bg-[#eef2e6] py-8">
+      <div className="bg-secondary py-8">
         <div className="container mx-auto px-4">
           {/* Navigation Links */}
           <div className="mb-6 flex justify-center space-x-8">

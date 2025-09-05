@@ -1,7 +1,12 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import PageHeader from "@/components/page-header";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -9,49 +14,20 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { ChevronDown } from "lucide-react";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-
-// Define the type for plant data
-interface Plant {
-  id: number;
-  common_name: string;
-  scientific_name: string[];
-  other_name: string[];
-  family: string | null;
-  hybrid: string | null;
-  authority: string | null;
-  subspecies: string | null;
-  cultivar: string | null;
-  variety: string | null;
-  species_epithet: string;
-  genus: string;
-  default_image: {
-    license: number;
-    license_name: string;
-    license_url: string;
-    original_url: string;
-    regular_url: string;
-    medium_url: string;
-    small_url: string;
-    thumbnail: string;
-  } | null;
-}
+import type { ListPlant } from "@/types/plant";
+import { ChevronDown } from "lucide-react";
+import Link from "next/link";
+import { useEffect, useState } from "react";
 
 export default function Home() {
-  const [plants, setPlants] = useState<Plant[]>([]);
+  const [plants, setPlants] = useState<ListPlant[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const loadPlants = async () => {
       try {
-        const response = await fetch("/sample.json");
+        const response = await fetch("/species-list.json");
         const data = await response.json();
         setPlants(data.data);
         setLoading(false);
@@ -264,8 +240,11 @@ export default function Home() {
                   <p className="mb-4 ps-2 text-xl">$ 350</p>
 
                   {/* Buy Button */}
-                  <Button className="mt-auto h-16 w-full text-xl font-bold">
-                    Buy
+                  <Button
+                    asChild
+                    className="mt-auto h-16 w-full text-xl font-bold"
+                  >
+                    <Link href={`/plant?id=${plant.id}`}>Buy</Link>
                   </Button>
                 </div>
               </div>
