@@ -15,11 +15,11 @@ import {
 } from "@/lib/plant-actions";
 import { useSearchParams } from "next/navigation";
 import { DetailPlant, ListPlant, WateringGuideResponse } from "@/types/plant";
-import { useEffect, useState } from "react";
+import { useEffect, useState, Suspense } from "react";
 import { useCart } from "@/lib/cart-context";
 import Link from "next/link";
 
-export default function PlantPage() {
+function PlantPageContent() {
   const searchParams = useSearchParams();
   const id = searchParams.get("id");
   const { addToCart, isInCart } = useCart();
@@ -369,5 +369,13 @@ export default function PlantPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function PlantPage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <PlantPageContent />
+    </Suspense>
   );
 }
