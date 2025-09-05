@@ -18,6 +18,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { getRecommendedPlants } from "@/lib/plant-actions";
 import type { ListPlant, PlantListResponse } from "@/types/plant";
 import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -339,9 +340,11 @@ export default function Home() {
                     {/* Plant Image */}
                     <div className="h-42 w-full overflow-hidden rounded-md">
                       {plant.default_image ? (
-                        <img
+                        <Image
                           src={plant.default_image.medium_url}
                           alt={plant.common_name}
+                          width={300}
+                          height={168}
                           className="h-full w-full object-cover"
                         />
                       ) : (

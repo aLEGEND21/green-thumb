@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect } from "react";
-import { X, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/lib/cart-context";
+import { Trash2, X } from "lucide-react";
+import Image from "next/image";
+import { useEffect } from "react";
+import { toast } from "sonner";
 
 interface ShoppingCartProps {
   isOpen: boolean;
@@ -34,6 +36,17 @@ export default function ShoppingCart({ isOpen, onClose }: ShoppingCartProps) {
     } else {
       updateQuantity(id, newQuantity);
     }
+  };
+
+  const handleCheckout = () => {
+    // Show success toast
+    toast.success("Checkout successful!", {
+      description: "Your order has been placed and will be processed shortly.",
+      duration: 5000,
+    });
+
+    // Close the cart after successful checkout
+    onClose();
   };
 
   return (
@@ -87,9 +100,11 @@ export default function ShoppingCart({ isOpen, onClose }: ShoppingCartProps) {
                     {/* Left column - Image (2/5 width) */}
                     <div className="w-2/5">
                       <div className="relative h-24 w-full overflow-hidden rounded-md md:h-32">
-                        <img
+                        <Image
                           src={item.image}
                           alt={item.name}
+                          width={128}
+                          height={96}
                           className="h-full w-full object-cover"
                         />
                       </div>
@@ -180,7 +195,10 @@ export default function ShoppingCart({ isOpen, onClose }: ShoppingCartProps) {
               </div>
 
               {/* Checkout Button */}
-              <Button className="h-14 w-full text-base font-bold md:h-18 md:text-lg">
+              <Button
+                onClick={handleCheckout}
+                className="h-14 w-full text-base font-bold md:h-18 md:text-lg"
+              >
                 CHECKOUT
               </Button>
             </div>

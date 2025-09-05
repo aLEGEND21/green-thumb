@@ -1,23 +1,25 @@
 "use client";
 
 import PageHeader from "@/components/page-header";
-import { Button } from "@/components/ui/button";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { Button } from "@/components/ui/button";
+import { useCart } from "@/lib/cart-context";
 import {
   getPlantDetails,
   getRecommendedPlants,
   getWateringGuide,
 } from "@/lib/plant-actions";
-import { useSearchParams } from "next/navigation";
 import { DetailPlant, ListPlant, WateringGuideResponse } from "@/types/plant";
-import { useEffect, useState, Suspense } from "react";
-import { useCart } from "@/lib/cart-context";
+import Image from "next/image";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
+import { toast } from "sonner";
 
 function PlantPageContent() {
   const searchParams = useSearchParams();
@@ -67,6 +69,12 @@ function PlantPageContent() {
           "",
       });
     }
+
+    // Show success toast
+    toast.success("Added to cart!", {
+      description: `${quantity} ${plant.common_name}${quantity > 1 ? "s" : ""} added to your cart.`,
+      duration: 3000,
+    });
   };
 
   const getSizePrice = (size: "S" | "M" | "L") => {
@@ -105,9 +113,11 @@ function PlantPageContent() {
                   key={index}
                   className="bg-muted aspect-square w-full overflow-hidden"
                 >
-                  <img
+                  <Image
                     src={imgSrc}
                     alt={plant?.common_name || "Plant image"}
+                    width={600}
+                    height={400}
                     className="size-full object-cover"
                   />
                 </div>
@@ -316,7 +326,7 @@ function PlantPageContent() {
         <div className="mt-8 mb-12 h-px w-full bg-black"></div>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-4 md:gap-6">
-          {recommendedPlants.map((plant) => (
+          {recommendedPlants.slice(0, 4).map((plant) => (
             <div
               key={plant.id}
               className="flex flex-col overflow-hidden rounded-lg bg-white p-4 drop-shadow-sm"
@@ -324,9 +334,11 @@ function PlantPageContent() {
               {/* Plant Image */}
               <div className="relative h-42 w-full overflow-hidden rounded-md">
                 {plant.default_image ? (
-                  <img
+                  <Image
                     src={plant.default_image.medium_url}
                     alt={plant.common_name}
+                    width={300}
+                    height={168}
                     className="h-full w-full object-cover"
                   />
                 ) : (

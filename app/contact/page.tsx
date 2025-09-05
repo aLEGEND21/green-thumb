@@ -2,8 +2,9 @@
 
 import PageHeader from "@/components/page-header";
 import { Button } from "@/components/ui/button";
-import { Mail, Phone, MapPin, Clock, MessageSquare } from "lucide-react";
+import { Clock, Mail, MapPin, MessageSquare, Phone } from "lucide-react";
 import { useState } from "react";
+import { toast } from "sonner";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -25,8 +26,13 @@ export default function ContactPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission here
-    console.log("Form submitted:", formData);
+
+    // Show success toast
+    toast.success("Message sent successfully!", {
+      description: "We'll get back to you within 24 hours.",
+      duration: 5000,
+    });
+
     // Reset form
     setFormData({ name: "", email: "", subject: "", message: "" });
   };
@@ -74,7 +80,7 @@ export default function ContactPage() {
                   <h3 className="text-lg font-semibold text-gray-900">Email</h3>
                   <p className="text-gray-600">hello@greenthumb.com</p>
                   <p className="text-sm text-gray-500">
-                    We'll respond within 24 hours
+                    We&apos;ll respond within 24 hours
                   </p>
                 </div>
               </div>

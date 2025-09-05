@@ -1,8 +1,9 @@
 import Footer from "@/components/footer";
 import Navbar from "@/components/navbar";
-import { openSans } from "@/lib/font";
 import { CartProvider } from "@/lib/cart-context";
+import { openSans } from "@/lib/font";
 import type { Metadata } from "next";
+import { Toaster } from "sonner";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -23,6 +24,7 @@ export default function RootLayout({
           {children}
           <Footer />
         </CartProvider>
+        <Toaster position="top-center" />
       </body>
     </html>
   );
