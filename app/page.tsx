@@ -1,5 +1,3 @@
-"use client";
-
 import PageHeader from "@/components/page-header";
 import {
   Accordion,
@@ -18,27 +16,21 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import type { ListPlant } from "@/types/plant";
 import { ChevronDown } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
 
-export default function Home() {
-  const [plants, setPlants] = useState<ListPlant[]>([]);
-  const [loading, setLoading] = useState(true);
+// Server-side function to load species data
+async function getSpeciesData(): Promise<ListPlant[]> {
+  const res = await fetch(
+    `https://perenual.com/api/v2/species-list?key=${process.env.PERENUAL_API_KEY}`,
+  );
+  console.log(
+    `Ratelimit remaining: ${res.headers.get("X-RateLimit-Remaining")}`,
+  );
+  const data = await res.json();
+  return data.data;
+}
 
-  useEffect(() => {
-    const loadPlants = async () => {
-      try {
-        const response = await fetch("/species-list.json");
-        const data = await response.json();
-        setPlants(data.data);
-        setLoading(false);
-      } catch (error) {
-        console.error("Error loading plants:", error);
-        setLoading(false);
-      }
-    };
-
-    loadPlants();
-  }, []);
+export default async function Home() {
+  const plants = await getSpeciesData();
 
   return (
     <div>
@@ -71,9 +63,7 @@ export default function Home() {
               <DropdownMenuItem>Z to A</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
-          <p className="text-sm">
-            {loading ? "Loading..." : `Showing ${plants.length} products`}
-          </p>
+          <p className="text-sm">Showing {plants.length} products</p>
         </div>
 
         <div className="flex gap-24">

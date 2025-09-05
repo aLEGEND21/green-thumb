@@ -94,7 +94,13 @@ export default function ShoppingCart({ isOpen, onClose }: ShoppingCartProps) {
                       </div>
 
                       {/* Size */}
-                      <p className="mb-3 text-lg">Size: {item.size}</p>
+                      <p className="mb-3 text-lg">
+                        {item.size === "S"
+                          ? "Small"
+                          : item.size === "M"
+                            ? "Medium"
+                            : "Large"}
+                      </p>
 
                       {/* Quantity and Trash */}
                       <div className="flex items-end justify-between">
