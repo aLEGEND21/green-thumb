@@ -38,7 +38,7 @@ echo "⚙️ Starting container with rollback image..."
 docker run -d \
   --name green-thumb-app \
   --restart unless-stopped \
-  -p 3000:3000 \
+  -p 2004:2004 \
   green-thumb:rollback
 
 # Wait a moment for the container to start
@@ -48,7 +48,7 @@ sleep 5
 # Check if container is running
 if docker ps | grep -q green-thumb-app; then
   echo "✅ Rollback successful!"
-  echo "🌐 Application should be available at http://localhost:3000"
+  echo "🌐 Application should be available at http://localhost:2004"
 else
   echo "❌ Rollback failed!"
   echo "📋 Container logs:"
