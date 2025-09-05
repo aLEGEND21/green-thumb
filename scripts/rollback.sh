@@ -39,6 +39,7 @@ docker run -d \
   --name green-thumb-app \
   --restart unless-stopped \
   -p 2004:2004 \
+  --network nginx-proxy \
   green-thumb:rollback
 
 # Wait a moment for the container to start
