@@ -38,7 +38,7 @@ export default async function Home() {
         title="Shop"
         description="Find the perfect plant for your space"
       />
-      <div className="container mx-auto px-8 pt-15 pb-25">
+      <div className="container mx-auto px-4 pt-8 pb-16 md:px-8 md:pt-15 md:pb-25">
         {/* Sort by and showing # of products */}
         <div className="mb-4 flex w-full flex-col items-end gap-2">
           <DropdownMenu>
@@ -66,9 +66,9 @@ export default async function Home() {
           <p className="text-sm">Showing {plants.length} products</p>
         </div>
 
-        <div className="flex gap-24">
+        <div className="flex flex-col gap-6 md:flex-row md:gap-24">
           {/* Filters column */}
-          <div className="flex w-1/4 flex-col gap-4">
+          <div className="flex w-full flex-col gap-4 md:w-1/4">
             {/* Categories */}
             <div className="w-full rounded-md border border-gray-200 p-4 shadow-md">
               <Accordion type="single" collapsible>
@@ -199,7 +199,7 @@ export default async function Home() {
           </div>
 
           {/* Products column */}
-          <div className="grid w-3/4 grid-cols-3 gap-6">
+          <div className="grid w-full grid-cols-1 gap-4 md:w-3/4 md:grid-cols-3 md:gap-6">
             {plants.slice(0, 9).map((plant) => (
               <div
                 key={plant.id}
