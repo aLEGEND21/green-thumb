@@ -1,7 +1,12 @@
+"use client";
+
+import { useState } from "react";
 import { poppins } from "@/lib/font";
 import { Search, ShoppingBag } from "lucide-react";
+import ShoppingCart from "./shopping-cart";
 
 export default function Navbar() {
+  const [isCartOpen, setIsCartOpen] = useState(false);
   return (
     <div>
       {/* Top banner above navbar */}
@@ -35,12 +40,18 @@ export default function Navbar() {
             <Search className="h-4 w-4" />
           </div>
           <div className="h-6 w-px bg-gray-300"></div>
-          <div className="flex items-center gap-2">
+          <button
+            onClick={() => setIsCartOpen(true)}
+            className="flex items-center gap-2 transition-opacity hover:opacity-70"
+          >
             <ShoppingBag className="h-5 w-5" />
-            <span>#</span>
-          </div>
+            <span>8</span>
+          </button>
         </div>
       </div>
+
+      {/* Shopping Cart Sidebar */}
+      <ShoppingCart isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
     </div>
   );
 }
