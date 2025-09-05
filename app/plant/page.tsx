@@ -32,12 +32,9 @@ export default function PlantPage() {
   const [quantity, setQuantity] = useState<number>(1);
   const [selectedCareItem, setSelectedCareItem] = useState<string>("watering");
 
-  if (!id) {
-    return <div>No plant ID provided</div>;
-  }
-
   // Load all data server-side
   useEffect(() => {
+    if (!id) return;
     const fetchData = async () => {
       const plant = await getPlantDetails(id);
       const wateringGuide = await getWateringGuide(id);
@@ -48,6 +45,10 @@ export default function PlantPage() {
     };
     fetchData();
   }, [id]);
+
+  if (!id) {
+    return <div>No plant ID provided</div>;
+  }
 
   const handleAddToCart = () => {
     if (!plant) return;
@@ -309,7 +310,7 @@ export default function PlantPage() {
       {/* You'll love these too section */}
       <div className="container mx-auto px-4 pt-8 pb-16 md:px-8 md:pt-16 md:pb-32">
         <h2 className="mb-4 text-left text-3xl font-semibold md:text-6xl">
-          <span className="text-primary">You'll love</span> these too...
+          <span className="text-primary">You&apos;ll love</span> these too...
         </h2>
         <div className="mt-8 mb-12 h-px w-full bg-black"></div>
 
