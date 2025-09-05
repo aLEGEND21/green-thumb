@@ -85,11 +85,11 @@ export default function PlantPage() {
     <div>
       <PageHeader title="Plant" description={plant?.common_name ?? ""} />
 
-      <div className="container mx-auto px-8 pt-4">
+      <div className="container mx-auto px-4 pt-4 md:px-8">
         <Link href="/" className="text-muted-foreground text-2xl">
           {"<"} Back to Search
         </Link>
-        <div className="grid grid-cols-2 gap-24 py-24">
+        <div className="grid grid-cols-1 gap-8 py-12 md:grid-cols-2 md:gap-24 md:py-24">
           {/* Left: 2x2 grid of square images */}
           <div className="grid grid-cols-2 gap-3 self-start">
             {Array.from({ length: 4 }).map((_, index) => {
@@ -125,7 +125,7 @@ export default function PlantPage() {
             <p className="text-xl">{plant?.description}</p>
 
             {/* Size selector */}
-            <div className="pt-8">
+            <div className="pt-8 pb-4 md:pb-0">
               <p className="text-muted-foreground mb-2 text-lg">Size</p>
               <div className="flex items-center gap-3">
                 {["S", "M", "L"].map((size) => {
@@ -162,20 +162,20 @@ export default function PlantPage() {
             </div>
 
             {/* Add to cart + Quantity */}
-            <div className="-mt-3 flex items-end gap-4">
+            <div className="flex flex-col gap-4 md:-mt-3 md:flex-row md:items-end">
               <Button
-                className="h-12 px-32"
+                className="h-12 w-full px-32 md:w-auto"
                 onClick={handleAddToCart}
                 disabled={!plant}
               >
                 {isInCart(plant?.id || 0) ? "ADDED TO CART" : "ADD TO CART"}
               </Button>
 
-              <div className="flex flex-col">
+              <div className="flex w-full flex-col md:w-auto">
                 <span className="text-muted-foreground mb-1 text-lg">
                   Quantity
                 </span>
-                <div className="border-foreground/60 inline-flex items-center rounded-md border">
+                <div className="border-foreground/60 flex w-full items-center rounded-md border md:inline-flex md:w-auto">
                   <button
                     type="button"
                     className="px-3 py-2 text-xl leading-none"
@@ -184,7 +184,7 @@ export default function PlantPage() {
                   >
                     –
                   </button>
-                  <div className="min-w-10 px-4 py-2 text-center select-none">
+                  <div className="min-w-10 flex-1 px-4 py-2 text-center select-none md:flex-none">
                     {quantity}
                   </div>
                   <button
@@ -208,11 +208,16 @@ export default function PlantPage() {
 
       {/* New section with accordion and details */}
       <div className="bg-secondary my-10 w-full">
-        <div className="container mx-auto px-12 py-6">
-          <div className="flex">
+        <div className="container mx-auto px-4 py-6 md:px-12">
+          <div className="flex flex-col md:flex-row">
             {/* Left column - 1/5 width with accordion */}
-            <div className="w-1/5 pr-6">
-              <Accordion type="single" collapsible className="w-full">
+            <div className="w-full pb-6 md:w-1/5 md:pr-6 md:pb-0">
+              <Accordion
+                type="single"
+                collapsible
+                className="w-full"
+                defaultValue="plant-care"
+              >
                 <AccordionItem value="plant-care" className="border-none">
                   <AccordionTrigger className="flex-row-reverse items-center justify-start gap-3 py-2 hover:no-underline">
                     <div className="flex-1 text-left">
@@ -280,10 +285,10 @@ export default function PlantPage() {
             </div>
 
             {/* Vertical separator line */}
-            <div className="bg-primary mx-6 -my-6 w-px"></div>
+            <div className="bg-primary hidden h-px w-full md:mx-6 md:-my-6 md:block md:h-auto md:w-px"></div>
 
             {/* Right column - 4/5 width with watering information */}
-            <div className="w-4/5">
+            <div className="w-full md:w-4/5">
               <h2 className="mb-4 text-4xl font-semibold">Watering</h2>
               {wateringGuide?.data?.[0]?.section?.[0] ? (
                 <div className="space-y-4">
@@ -302,13 +307,13 @@ export default function PlantPage() {
       </div>
 
       {/* You'll love these too section */}
-      <div className="container mx-auto px-8 pt-16 pb-32">
-        <h2 className="mb-4 text-left text-6xl font-semibold">
+      <div className="container mx-auto px-4 pt-8 pb-16 md:px-8 md:pt-16 md:pb-32">
+        <h2 className="mb-4 text-left text-3xl font-semibold md:text-6xl">
           <span className="text-primary">You'll love</span> these too...
         </h2>
         <div className="mt-8 mb-12 h-px w-full bg-black"></div>
 
-        <div className="grid grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-4 md:gap-6">
           {recommendedPlants.map((plant) => (
             <div
               key={plant.id}
