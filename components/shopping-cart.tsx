@@ -136,7 +136,7 @@ export default function ShoppingCart({ isOpen, onClose }: ShoppingCartProps) {
   return (
     <>
       {/* Overlay */}
-      <div className="fixed inset-0 z-40 bg-black/30" onClick={onClose} />
+      <div className="fixed inset-0 z-40 bg-black/60" onClick={onClose} />
 
       {/* Sidebar */}
       <div className="fixed top-0 right-0 z-50 flex h-full w-120 flex-col bg-white shadow-xl">
